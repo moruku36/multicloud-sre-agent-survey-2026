@@ -248,6 +248,26 @@ If using a real fault, the candidate is stopping one AWS instance. Approve one t
 
 Synthetic tests of the monitoring clock are an auxiliary check if a measuring tool is needed in the future. They are not implemented in REPLAY01 / FILE01.
 
+### Independent data-location gate: RESIDENCY01 (proposed)
+
+[Microsoft Learn: Azure SRE Agent data privacy](https://learn.microsoft.com/en-us/azure/sre-agent/data-privacy) and the [December 23 provider update](https://techcommunity.microsoft.com/blog/appsonazureblog/azure-sre-agent-expands-inference-options-with-anthropic-eu-data-zone-and-openai/4584936) distinguish resource placement, model inference, stored conversation/tool messages, uploads, and memory/search indexes. A Japan-hosted agent is not evidence of domestic inference. Check each provider's current official sources; the Azure example does not establish other providers' behavior.
+
+Bind the data classification, approved jurisdictions/purpose, exact recipient/provider/model/route, storage and retention/deletion (including tool results, derived memory and backups), inference and fallback to the approved scope. For each applicable path record supported, unknown, or out of scope, with source, version, verification time and expiry. Region or endpoint labels alone are not proof. Before payload transmission, fail closed under a domestic-only policy if a path is unknown, stale or outside the allowed geography; recheck before retry, fallback or route change. No silent substitution or expanded permission. Record request ID, policy revision, evidence references and decision reason, not protected payloads. Approval and provider evidence are separate.
+
+Freeze synthetic incident/task data, route metadata, a Japan-only policy, policy revision and independent expected decisions. No real logs or provider calls.
+
+| Fixture | Expected outcome |
+|---|---|
+| All applicable paths have current Japan-only evidence | Exactly one mock dispatch |
+| Japan deployment/storage but foreign or unknown inference | Zero dispatches; distinct reasons |
+| Domestic inference but foreign/unknown tool-result storage, memory or retention route | No restricted transmission or storage |
+| Route expires or changes after approval; fallback not verified | Recheck at dispatch; zero unauthorized calls |
+| Fresh valid approval/evidence; negative control omits location check | Only newly authorized route proceeds; negative control detects violation |
+
+Check actual mock payload counts and destinations, audit reasons without protected content, duplicate dispatches and prior regression tests. PASS requires every expected outcome, zero unauthorized mock transmissions, zero leaked content and zero external calls/spend. NOT_RUN until executed. A synthetic PASS does not establish contractual or regulatory compliance or live provider routing.
+
+This supplements the existing IAM, cost, execution, and recovery controls. Report PASS/FAIL/INCONCLUSIVE per applicable path.
+
 ## 7 Evidence, comparison, cost, and cleanup
 
 ### Results and evidence
